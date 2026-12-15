@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Universo de Recuerdos</title>
+    <link rel="stylesheet" href="universo.css">
+</head>
+<body>
+
+    <div id="espacio"></div>
+
+    <div id="transicion"></div>
+
+    <main id="universo">
+
+        <!-- Espacio donde aparecerán los recuerdos 3D -->
+        <div id="escena3d">
+            <canvas id="lienzo3d"></canvas>
+        </div>
+
+        <!-- Controles para añadir fotografías -->
+        <div id="controles">
+
+            <button id="agregar-foto">
+                Añadir recuerdo
+            </button>
+
+            <input
+                type="file"
+                id="selector-fotos"
+                accept="image/*"
+                multiple
+                hidden
+            >
+
+        </div>
+        
+        <!-- Visor de recuerdos -->
+        <div id="visor-recuerdo">
+
+            <!-- Botón para cerrar -->
+            <button id="cerrar-visor" aria-label="Cerrar visor">
+                ×
+            </button>
+
+            <div id="contenido-visor">
+
+                <!-- Flecha para el recuerdo anterior -->
+                <button id="recuerdo-anterior" class="flecha-recuerdo">
+                    ‹
+                </button>
+
+                <!-- Fotografía ampliada -->
+                <div id="contenedor-fotografia">
+                    <img id="fotografia-ampliada" src="" alt="Recuerdo ampliado">
+                </div>
+
+                <!-- Panel de información -->
+                <div id="panel-recuerdo">
+
+                    <h2>Fecha del recuerdo</h2>
+
+                    <p id="fecha-recuerdo">
+                        Fecha por agregar
+                    </p>
+
+                    <div class="separador-recuerdo"></div>
+
+                    <p id="descripcion-recuerdo">
+                        Un recuerdo, una historia...
+                    </p>
+
+                </div>
+
+                <!-- Flecha para el siguiente recuerdo -->
+                <button id="recuerdo-siguiente" class="flecha-recuerdo">
+                    ›
+                </button>
+
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="universo.js"></script>
+</body>
+</html>

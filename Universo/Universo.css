@@ -1,0 +1,269 @@
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #000000;
+}
+
+/* Fondo espacial completamente negro */
+#espacio {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #000000;
+}
+
+/* Capa que recibe el destello de la primera página */
+#transicion {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(235, 245, 255, 0.95) 0%,
+        rgba(180, 205, 255, 0.95) 25%,
+        rgba(125, 105, 220, 0.9) 60%,
+        rgba(65, 35, 130, 0.95) 100%
+    );
+
+    opacity: 1;
+    transform: scale(1.3);
+    transition:
+    opacity 2.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 2.8s ease;
+
+    transform-origin: center;
+    will-change: opacity, transform, filter;
+}
+
+/* El destello se retira y revela el espacio */
+#transicion.revelar {
+    opacity: 0;
+    transform: scale(2.4);
+    filter: brightness(1.5);
+}
+
+/* Transición visual entre documentos */
+@view-transition {
+    navigation: auto;
+}
+
+/* Evitamos un fundido adicional del navegador */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+}
+
+/* ==================================================
+   VISOR DE RECUERDOS
+================================================== */
+
+#visor-recuerdo {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(3, 2, 10, 0.88);
+    backdrop-filter: blur(18px);
+
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Visor abierto */
+#visor-recuerdo.activo {
+    display: flex;
+    opacity: 1;
+}
+
+/* Botón para cerrar */
+#cerrar-visor {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(255, 100, 150, 0.5);
+    border-radius: 50%;
+
+    background: rgba(100, 15, 45, 0.25);
+    color: #ffe4ed;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+#cerrar-visor:hover {
+    background: rgba(255, 30, 90, 0.35);
+    box-shadow: 0 0 20px rgba(255, 30, 90, 0.6);
+}
+
+/* Distribución general */
+#contenido-visor {
+    width: 90%;
+    max-width: 1250px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+}
+
+/* Fotografía */
+#contenedor-fotografia {
+    width: 65%;
+    height: 75vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(255, 80, 130, 0.35);
+    border-radius: 18px;
+
+    background: rgba(25, 10, 30, 0.65);
+
+    box-shadow:
+        0 0 25px rgba(255, 20, 80, 0.12),
+        inset 0 0 25px rgba(255, 20, 80, 0.05);
+
+    overflow: hidden;
+}
+
+#fotografia-ampliada {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* Panel lateral */
+#panel-recuerdo {
+    width: 230px;
+    min-height: 260px;
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    border: 1px solid rgba(255, 100, 150, 0.35);
+    border-radius: 18px;
+
+    background: rgba(45, 15, 40, 0.55);
+
+    box-shadow: 0 0 25px rgba(255, 20, 80, 0.10);
+
+    color: #ffe4ed;
+}
+
+#panel-recuerdo h2 {
+    margin: 0 0 15px;
+
+    color: #ff9dbb;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+#fecha-recuerdo {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.separador-recuerdo {
+    width: 100%;
+    height: 1px;
+
+    margin: 15px 0;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #ff527f,
+        transparent
+    );
+}
+
+#descripcion-recuerdo {
+    color: #e8c7dc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Flechas */
+.flecha-recuerdo {
+    width: 45px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 100, 150, 0.4);
+    border-radius: 12px;
+
+    background: rgba(100, 15, 45, 0.2);
+    color: #ffd6e5;
+
+    font-size: 38px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.flecha-recuerdo:hover {
+    background: rgba(255, 30, 90, 0.3);
+    box-shadow: 0 0 18px rgba(255, 30, 90, 0.4);
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 750px) {
+
+    #contenido-visor {
+        width: 92%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    #contenedor-fotografia {
+        width: 100%;
+        height: 55vh;
+        order: 1;
+    }
+
+    #panel-recuerdo {
+        width: 100%;
+        min-height: auto;
+        order: 2;
+        box-sizing: border-box;
+    }
+
+    #recuerdo-anterior {
+        order: 0;
+    }
+
+    #recuerdo-siguiente {
+        order: 3;
+    }
+}

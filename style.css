@@ -1,0 +1,614 @@
+body {
+    background:
+    radial-gradient(ellipse 85% 75% at 15% 20%, rgba(91, 33, 182, 0.22), transparent 75%),
+    radial-gradient(ellipse 90% 80% at 85% 75%, rgba(30, 64, 175, 0.18), transparent 75%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #241338, #100a20 75%, #05040d);
+
+
+    color: white;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.corazon {
+    color: #ff1744;
+    text-shadow: 0 0 12px #ff1744;
+}
+
+/* Estilo titulo */
+h1 {
+    font-size: 48px;
+    color: #f0c6ff;
+    text-align: center;
+    text-shadow:
+        0 0 10px #d946ef,
+        0 0 25px #a855f7,
+        0 0 45px #7e22ce;
+    margin-bottom: 15px;
+}
+
+/* Estilo de la sección de inicio, y animacion */
+
+#inicio {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+}
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitulo {
+    animation: aparecer 1s ease forwards;
+}
+
+h1 {
+    animation: aparecer 1.5s ease forwards;
+    animation: aparecer 1.5s ease forwards,
+           flotar 4s ease-in-out infinite 1.5s;
+}
+
+.descripcion {
+    animation: aparecer 2s ease forwards;
+}
+
+#entrar {
+    animation: aparecer 2.5s ease forwards;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* Estrellas fondo inicio */
+#inicio {
+    position: relative;
+    z-index: 1;
+}
+
+#estrellas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+}
+
+.estrella {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 0 8px white;
+
+    /*animacion de parpadeo*/
+    animation: parpadear 3s infinite;
+
+}
+
+/* animaion de las estrellas */
+@keyframes parpadear {
+    0%, 100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/*estrellas fugases*/
+.fugaz {
+    position: absolute;
+    width: 150px;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(147, 197, 253, 0.35),
+        rgba(196, 181, 253, 0.8),
+        white
+    );
+
+    border-radius: 50%;
+    transform-origin: center;
+
+    filter: drop-shadow(0 0 5px #c4b5fd);
+
+    animation-name: lluviaFugaz;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+
+.fugaz::after {
+    content: "";
+    position: absolute;
+
+    right: -3px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    transform: translate(50%, -50%);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        white,
+        #c4b5fd 35%,
+        transparent 75%
+    );
+
+    box-shadow: 0 0 12px #c4b5fd;
+}
+
+@keyframes lluviaFugaz {
+    0% {
+        transform: translate(0, 0) rotate(var(--angulo));
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    65% {
+        opacity: 0.9;
+    }
+
+    100% {
+        transform:
+            translate(var(--mov-x), var(--mov-y))
+            rotate(var(--angulo));
+        opacity: 0;
+    }
+}
+
+/*boton y titulo inicio*/
+#entrar {
+    padding: 15px 35px;
+    border: 1px solid #e8b4ff;
+    border-radius: 30px;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    animation: aparecer 2.5s ease forwards,
+           pulso 3s ease-in-out infinite 2.5s;
+}
+
+/*boton*/
+#entrar:hover {
+    background: #a855f7;
+    color: white;
+    border-color: #e9b8ff;
+    box-shadow: 0 0 10px #a855f7,
+                0 0 25px #a855f7,
+                0 0 45px #d946ef;
+    transform: scale(1.05);
+    
+}
+@keyframes pulso {
+    0%, 100% {
+        box-shadow: 0 0 5px #a855f7;
+    }
+
+    50% {
+        box-shadow: 0 0 15px #a855f7,
+                    0 0 25px #d946ef;
+    }
+}
+
+.subtitulo {
+    color: #d8b4fe;
+    font-size: 13px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+.descripcion {
+    color: #d6c6e8;
+    font-size: 19px;
+    line-height: 1.9;
+    max-width: 600px;
+    margin: 0 auto 25px;
+    opacity: 0.95;
+}
+
+/*estilo de nebulosa*/
+#nebulosa {
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+
+    background:
+    radial-gradient(ellipse at 30% 40%,
+        rgba(236, 72, 153, 0.24), transparent 45%),
+
+    radial-gradient(ellipse at 45% 55%,
+        rgba(168, 85, 247, 0.25), transparent 48%),
+
+    radial-gradient(ellipse at 65% 40%,
+        rgba(99, 102, 241, 0.19), transparent 45%),
+
+    radial-gradient(ellipse at 55% 70%,
+        rgba(59, 130, 246, 0.16), transparent 50%);
+
+    filter: blur(35px) saturate(1.4);
+    animation: moverNebulosa 25s ease-in-out infinite alternate;
+}
+
+@keyframes moverNebulosa {
+    0%, 100% {
+        transform: scale(1);
+        filter: blur(55px) brightness(0.85);
+    }
+
+    50% {
+        transform: scale(1.12);
+        filter: blur(65px) brightness(1);
+    }
+}
+
+#nebulosa-secundaria {
+    position: fixed;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.35;
+
+    background:
+        radial-gradient(ellipse at 35% 50%,
+        rgba(217, 70, 239, 0.14), transparent 50%),
+
+        radial-gradient(ellipse at 60% 45%,
+        rgba(96, 165, 250, 0.12), transparent 50%);
+
+    filter: blur(60px) saturate(1.3);
+    opacity: 0.7;
+    mix-blend-mode: screen;
+    animation: respirarNebulosa 35s ease-in-out infinite alternate;
+}
+
+@keyframes respirarNebulosa {
+    0% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+
+/*viaje siguiente pagina*/
+#viaje {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0;
+
+    background:
+        radial-gradient(circle at center,
+            transparent 0%,
+            #12091f 45%,
+            #05030c 100%);
+
+    transition: opacity 1s ease;
+}
+
+#viaje.activo {
+    opacity: 1;
+    animation: acelerar 4.2s cubic-bezier(0.12, 0.75, 0.25, 1) forwards;
+}
+
+
+@keyframes acelerar {
+
+    /* El viaje comienza suavemente */
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    /* Comienza a ganar velocidad */
+    25% {
+        transform: scale(1.08);
+        filter: brightness(1.15);
+    }
+
+    /* La velocidad aumenta */
+    60% {
+        transform: scale(1.5);
+        filter: brightness(1.5);
+    }
+
+    /* Aceleración final */
+    100% {
+        transform: scale(3);
+        filter: brightness(2);
+    }
+}
+
+
+/* Líneas principales de hipervelocidad */
+#viaje::before,
+#viaje::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    opacity: 0;
+    transform: scale(0.1);
+    pointer-events: none;
+}
+
+/* Capa principal: estrellas blancas */
+#viaje::before {
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        transparent 0deg 3.5deg,
+        rgba(235, 242, 250, 0.55) 3.55deg 3.62deg,
+        transparent 3.7deg 8deg
+    );
+
+    animation: lineasVelocidad 4.2s ease-in forwards;
+    animation-play-state: paused;
+}
+
+/* Capa secundaria: brillo azul muy tenue */
+#viaje::after {
+    background: repeating-conic-gradient(
+        from 2deg at 50% 50%,
+        transparent 0deg 6deg,
+        rgba(190, 215, 235, 0.3) 6.05deg 6.1deg,
+        transparent 6.2deg 12deg
+    );
+
+    filter: blur(2px);
+    animation: lineasVelocidad 4.2s ease-in forwards;
+    animation-play-state: paused;
+}
+
+/* Activación del viaje */
+#viaje.activo::before,
+#viaje.activo::after {
+    animation-play-state: running;
+}
+
+/* Expansión progresiva */
+@keyframes lineasVelocidad {
+    0% {
+        opacity: 0;
+        transform: scale(0.1);
+    }
+
+    30% {
+        opacity: 0.45;
+    }
+
+    70% {
+        opacity: 0.7;
+        transform: scale(1.3);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2.5);
+    }
+}
+
+
+/* Cada carácter conserva su apariencia original */
+#inicio .letra {
+    display: inline-block;
+    color: inherit;
+    font: inherit;
+    white-space: pre-wrap;
+    margin: 0;
+    padding: 0;
+
+    transition:
+        opacity 0.7s ease,
+        filter 0.7s ease,
+        transform 0.7s ease;
+
+    transition-delay: calc(var(--orden) * 0.012s);
+}
+
+/* Desaparición progresiva */
+#inicio.saliendo > * {
+    animation: none;
+}
+
+#inicio.saliendo .letra {
+    opacity: 0;
+    filter: blur(5px);
+    transform: translateY(-8px) scale(0.9);
+}
+
+
+
+/* Destello central del viaje */
+.destello {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+
+    background:
+    radial-gradient(
+        ellipse at center,
+        rgba(235, 245, 255, 0.95) 0%,
+        rgba(180, 205, 255, 0.95) 25%,
+        rgba(125, 105, 220, 0.9) 60%,
+        rgba(65, 35, 130, 0.95) 100%
+    );
+
+    transform: scale(0.2);
+}
+
+
+@keyframes destelloFinal {
+
+    0%, 65% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    78% {
+        opacity: 0.4;
+        transform: scale(0.9);
+    }
+
+    86% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    94%, 100% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+
+/* Activación del destello */
+#viaje.activo .destello {
+    animation: destelloFinal 4.2s ease-in-out forwards;
+}
+
+/* Aparición y desaparición de la luz */
+@keyframes destelloFinal {
+    0%, 65% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    78% {
+        opacity: 0.9;
+        transform: scale(1.2);
+    }
+
+    86% {
+        opacity: 1;
+        transform: scale(1.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2.5);
+    }
+}
+
+
+
+/* Campo de estrellas de hipervelocidad */
+.lineas-viaje {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Cada estrella */
+.linea-viaje {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: var(--longitud);
+    height: var(--grosor);
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(210, 222, 235, 0.35) 30%,
+        rgba(235, 242, 250, 0.8) 85%,
+        white 100%
+    );
+
+    transform-origin: left center;
+
+    transform:
+        rotate(var(--angulo))
+        translateX(var(--inicio))
+        scaleX(0.02);
+
+    opacity: 0;
+    filter: blur(var(--desenfoque));
+    will-change: transform, opacity;
+}
+
+/* Movimiento de las estrellas */
+#viaje.activo .linea-viaje {
+    animation:
+        estrellaVelocidad
+        var(--duracion)
+        cubic-bezier(0.18, 0.65, 0.25, 1)
+        var(--retraso)
+        forwards;
+}
+
+/* Las estrellas se alejan desde el centro */
+@keyframes estrellaVelocidad {
+    0% {
+        opacity: 0;
+        transform:
+            rotate(var(--angulo))
+            translateX(var(--inicio))
+            scaleX(0.02);
+    }
+
+    18% {
+        opacity: var(--brillo);
+    }
+
+    65% {
+        opacity: var(--brillo);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            rotate(var(--angulo))
+            translateX(var(--final))
+            scaleX(1);
+    }
+}
+
+#inicio.saliendo button {
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+}
