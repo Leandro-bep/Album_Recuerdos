@@ -329,7 +329,7 @@ botonEntrar.addEventListener("click", () => {
 
             /* Entramos al segundo universo */
             setTimeout(() => {
-                window.location.href = "Universo/Universo.html";
+                window.location.href = "./Universo/Universo.html";
             }, 4200);
 
         }, 150);
