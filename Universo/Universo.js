@@ -1999,6 +1999,11 @@ function generarConexiones() {
 /* Buscamos el lienzo HTML */
 const lienzo = document.getElementById("lienzo3d");
 
+
+/* ==================================================
+   MOVIMIENTO Y ZOOM TÁCTIL
+================================================== */
+
 /* Variables para controlar el movimiento */
 let arrastrando = false;
 
@@ -2008,18 +2013,92 @@ let ratonAnteriorY = 0;
 let velocidadX = 0;
 let velocidadY = 0;
 
+/* Registramos los dedos o punteros activos */
+const punterosActivos = new Map();
+
+/* Distancia anterior entre dos dedos */
+let distanciaAnterior = 0;
+
+/* Calculamos la distancia entre dos dedos */
+function calcularDistanciaDedos() {
+
+    const puntos = [...punterosActivos.values()];
+
+    const diferenciaX = puntos[0].x - puntos[1].x;
+    const diferenciaY = puntos[0].y - puntos[1].y;
+
+    return Math.sqrt(
+        diferenciaX * diferenciaX +
+        diferenciaY * diferenciaY
+    );
+}
+
 /* Cuando presionamos el ratón o la pantalla */
 lienzo.addEventListener("pointerdown", (evento) => {
 
-    arrastrando = true;
+    lienzo.setPointerCapture(evento.pointerId);
 
-    ratonAnteriorX = evento.clientX;
-    ratonAnteriorY = evento.clientY;
+    punterosActivos.set(evento.pointerId, {
+        x: evento.clientX,
+        y: evento.clientY
+    });
+
+    if (punterosActivos.size === 1) {
+
+        arrastrando = true;
+
+        ratonAnteriorX = evento.clientX;
+        ratonAnteriorY = evento.clientY;
+
+    } else if (punterosActivos.size === 2) {
+
+        /* Desactivamos la rotación mientras usamos dos dedos */
+        arrastrando = false;
+
+        velocidadX = 0;
+        velocidadY = 0;
+
+        distanciaAnterior = calcularDistanciaDedos();
+    }
+
 });
 
-/* Cuando movemos el ratón o el dedo */
+/* Cuando movemos el ratón o los dedos */
 window.addEventListener("pointermove", (evento) => {
 
+    if (!punterosActivos.has(evento.pointerId)) return;
+
+    /* Actualizamos la posición del puntero */
+    punterosActivos.set(evento.pointerId, {
+        x: evento.clientX,
+        y: evento.clientY
+    });
+
+    /* ZOOM CON DOS DEDOS */
+    if (punterosActivos.size === 2) {
+
+        const distanciaActual = calcularDistanciaDedos();
+
+        if (distanciaAnterior > 0) {
+
+            const factorZoom =
+                distanciaAnterior / distanciaActual;
+
+            camara.position.z *= factorZoom;
+
+            camara.position.z = THREE.MathUtils.clamp(
+                camara.position.z,
+                zoomMinimo,
+                zoomMaximo
+            );
+        }
+
+        distanciaAnterior = distanciaActual;
+
+        return;
+    }
+
+    /* ROTACIÓN CON UN DEDO O RATÓN */
     if (!arrastrando) return;
 
     const movimientoX = evento.clientX - ratonAnteriorX;
@@ -2034,13 +2113,35 @@ window.addEventListener("pointermove", (evento) => {
 
     ratonAnteriorX = evento.clientX;
     ratonAnteriorY = evento.clientY;
+
 });
 
-/* Cuando soltamos el ratón o el dedo */
-window.addEventListener("pointerup", () => {
+/* Cuando soltamos el ratón o los dedos */
+function finalizarMovimiento(evento) {
 
-    arrastrando = false;
-});
+    punterosActivos.delete(evento.pointerId);
+
+    if (punterosActivos.size === 0) {
+
+        arrastrando = false;
+        distanciaAnterior = 0;
+
+    } else if (punterosActivos.size === 1) {
+
+        /* Volvemos a preparar la rotación con un dedo */
+        const punto = [...punterosActivos.values()][0];
+
+        ratonAnteriorX = punto.x;
+        ratonAnteriorY = punto.y;
+
+        distanciaAnterior = 0;
+        arrastrando = true;
+    }
+}
+
+window.addEventListener("pointerup", finalizarMovimiento);
+window.addEventListener("pointercancel", finalizarMovimiento);
+
 
 
 /* ==================================================
@@ -2346,6 +2447,36 @@ window.addEventListener("keydown", (evento) => {
 
 /* Alejamos la cámara del centro */
 camara.position.z = 15;
+
+/* ==================================================
+   ZOOM DE LA CÁMARA
+================================================== */
+
+/* Distancia mínima y máxima de acercamiento */
+const zoomMinimo = 3;
+const zoomMaximo = 65;
+
+/* Sensibilidad del zoom */
+const sensibilidadZoom = 0.8;
+
+/* Detectamos el movimiento de la rueda del ratón */
+lienzo.addEventListener("wheel", (evento) => {
+
+    evento.preventDefault();
+
+    /* Calculamos el acercamiento o alejamiento */
+    const movimiento = evento.deltaY * 0.15;
+
+    camara.position.z += movimiento;
+
+    /* Limitamos la distancia */
+    camara.position.z = THREE.MathUtils.clamp(
+        camara.position.z,
+        zoomMinimo,
+        zoomMaximo
+    );
+
+}, { passive: false });
 
 /* Creamos el renderizador */
 const renderizador = new THREE.WebGLRenderer({
