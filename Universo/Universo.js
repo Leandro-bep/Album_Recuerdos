@@ -746,7 +746,7 @@ archivosFotos.forEach((archivo, i) => {
 
     /* Cargamos cada fotografía */
     cargadorTexturas.load(
-        "../recursos/fotos/" + archivo,
+        "../Recursos/Fotos/" + archivo,
         (textura) => {
 
             /* Creamos la fotografía */
